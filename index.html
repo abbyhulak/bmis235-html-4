@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>BMIS 235 Exam Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: navy masthead band, then one centered study column. Home = four exam tiles; exam view = resources, chapter filter, three study modes. */
+:root{
+  --navy:#041e42; --red:#c8102e; --white:#ffffff;
+  --bg:#f4f6fa; --surface:#ffffff; --ink:#0d1b2e; --muted:#566377; --line:#d6dce6;
+  --accent:#c8102e; --accent-ink:#ffffff; --link:#1a4f9c; --soft:#e7ecf5;
+  --band:#041e42; --band-ink:#ffffff; --band-muted:#b9c4d6;
+  --good:#1e7a4c; --good-soft:#dcf0e5; --bad:#c8102e; --bad-soft:#fbe3e6; --warn-soft:#fff3d6; --warn:#7a5a0b;
+  --display:Cambria, "Caladea", Georgia, "Times New Roman", serif;
+  --body:Cambria, "Caladea", Georgia, "Times New Roman", serif;
+  --mono:Cambria, "Caladea", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#06142b; --surface:#0d2142; --ink:#e9eef6; --muted:#9fb0c8; --line:#21375c;
+  --accent:#ef4a5f; --accent-ink:#ffffff; --link:#8fb8f5; --soft:#13294f;
+  --band:#020c1d; --band-ink:#ffffff; --band-muted:#9fb0c8;
+  --good:#5cc48d; --good-soft:#123a2a; --bad:#ff7a8a; --bad-soft:#3d1520; --warn-soft:#3a3016; --warn:#e8c66a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06142b; --surface:#0d2142; --ink:#e9eef6; --muted:#9fb0c8; --line:#21375c;
+  --accent:#ef4a5f; --accent-ink:#ffffff; --link:#8fb8f5; --soft:#13294f;
+  --band:#020c1d; --band-ink:#ffffff; --band-muted:#9fb0c8;
+  --good:#5cc48d; --good-soft:#123a2a; --bad:#ff7a8a; --bad-soft:#3d1520; --warn-soft:#3a3016; --warn:#e8c66a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--link)}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:900px;margin:0 auto}
+.band{background:var(--band);color:var(--band-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);border-bottom:5px solid var(--red)}
+.band .col{padding-block:22px 20px;display:grid;gap:4px}
+.band a{color:var(--band-ink);text-decoration:none}
+.eyebrow{font:700 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.05}
+.band p{margin:0;color:var(--band-muted);max-width:62ch}
+main .col{padding-block:24px 64px;display:grid;gap:20px}
+.label{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.note{background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:.92rem}
+.note b{color:var(--warn)}
+/* home */
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.exam-tile{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:20px;text-decoration:none;color:var(--ink)}
+:root[data-theme="dark"] .exam-tile{border-top-color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .exam-tile{border-top-color:var(--accent)}}
+.exam-tile:hover{border-color:var(--accent)}
+.exam-tile h2{font-size:1.7rem;text-transform:capitalize}
+.exam-tile ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.exam-tile li{display:flex;gap:10px}
+.chnum{font:700 .85rem var(--mono);color:var(--accent);min-width:2.6em;padding-top:3px;font-variant-numeric:tabular-nums}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.go{font-weight:700;color:var(--accent)}
+.meta{font:400 .85rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+/* exam view */
+.back{font-weight:600;text-decoration:none}
+.resource{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.resource h3{font-size:1.15rem}
+.resource video{width:100%;max-width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.btnlink{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff;border-radius:8px;padding:9px 16px;width:fit-content}
+:root[data-theme="dark"] .btnlink{background:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btnlink{background:var(--accent)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .88rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{font:700 1.05rem var(--display);background:none;border:0;color:var(--muted);padding:10px 14px;border-bottom:4px solid transparent;cursor:pointer;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+.btn{font:600 .95rem var(--body);border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+/* study guide */
+.guide{display:grid;gap:26px}
+.gch{display:grid;gap:10px}
+.gch h3{font-size:1.35rem;display:flex;gap:12px;align-items:baseline}
+.gch h3 .chnum{font-size:.95rem}
+.gch dl{margin:0;display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gch .item{padding:12px 16px;border-top:1px solid var(--line)}
+.gch .item:first-child{border-top:0}
+.gch dt{font-weight:700}
+.gch dd{margin:2px 0 0;max-width:70ch}
+.gch .ex{color:var(--muted);font-size:.93rem;margin-top:4px}
+.unsure{font-size:.88rem;color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:6px}
+/* flashcards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:260px;padding:28px;display:grid;align-content:center;gap:12px;cursor:pointer;box-shadow:0 10px 30px -20px rgba(4,30,66,.6);text-align:left;width:100%;color:var(--ink);font:inherit;border-bottom:5px solid var(--navy)}
+.card.back-side{border-bottom-color:var(--accent)}
+.card .term{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:600;line-height:1.15}
+.card .def{font-size:1.08rem;max-width:62ch}
+.card .ex{color:var(--muted);font-size:.95rem;border-left:3px solid var(--accent);padding-left:10px}
+.card .hint{color:var(--muted);font-size:.85rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+/* quiz */
+.q,.setup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px}
+.q h2{font:600 1.2rem/1.4 var(--body);text-transform:none;letter-spacing:0}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:1rem/1.4 var(--body);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:10px}
+.opt .k{font:500 .85rem var(--mono);color:var(--muted);padding-top:2px}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.explain{border-radius:10px;padding:12px 14px;background:var(--soft)}
+.score{font-family:var(--display);font-size:3.2rem;font-weight:600;line-height:1}
+.missed{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.missed li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.missed .ans{color:var(--good);font-weight:700}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band gutter">
+  <div class="col">
+    <span class="eyebrow">BMIS 235 · Business Law</span>
+    <h1><a href="#home">Exam Prep</a></h1>
+    <p id="band-sub">Study guides, flashcards, and practice quizzes for each exam, organized by chapter of Anderson's Business Law and the Legal Environment (24th ed.).</p>
+  </div>
+</header>
+<main class="gutter"><div class="col" id="app"></div></main>
+<div class="gutter" style="border-top:5px solid var(--red);background:var(--band);color:var(--band-ink)"><p class="col" style="margin:0 auto;padding-block:22px 28px;font-size:1.25rem;font-style:italic;text-align:center">Good luck! Love, Abby</p></div>
+
+<script>
+// Chapter numbers and titles follow Anderson's Business Law and the Legal Environment, Comprehensive, 24th ed.
+// All definitions and questions are written fresh, not copied from the book.
+const EXAMS = {
+  1:{chapters:[4,8,9,37,38]},
+  2:{chapters:[12,13,14,15,16]},
+  3:{chapters:[17,18,19,20,21]},
+  4:{chapters:[42,43,44,45,48]}
+};
+const CHAPTERS = {
+  4:"The Constitution as the Foundation of the Legal Environment",
+  8:"Torts",
+  9:"Intellectual Property Rights",
+  37:"Equal Employment Opportunity Law",
+  38:"Types of Business Organizations",
+  12:"Formation of Contracts: Offer and Acceptance",
+  13:"Capacity and Genuine Assent",
+  14:"Consideration",
+  15:"Legality and Public Policy",
+  16:"Writing, Electronic Forms, and Interpretation of Contracts",
+  17:"Third Persons and Contracts",
+  18:"Discharge of Contracts",
+  19:"Breach of Contract and Remedies",
+  20:"Personal Property and Bailments",
+  21:"Legal Aspects of Supply Chain Management",
+  42:"Shareholder Rights in Corporations",
+  43:"Securities Regulation",
+  44:"Accountants' Liability and Malpractice",
+  45:"Management of Corporations",
+  48:"Leases"
+};
+// chapters whose title or outline we could not confirm against the 24th edition table of contents
+const UNSURE = {
+  21:"Section list not confirmed for the 24th edition. Built from what this chapter covers in recent editions (warehouses, carriers, factors, hotelkeepers).",
+  48:"Chapter title not confirmed. Our best guess is Leases (landlord and tenant). Tell us if chapter 48 is something else."
+};
+
+// [chapter, term, definition, example?]
+const CARDS = [
+// ---------- Ch 4 Constitution
+[4,"Federalism","Power is split between the national government and the states. Some powers belong only to the federal government, some are shared, and some are left to the states (police power)."],
+[4,"Delegated (enumerated) powers","Powers the Constitution expressly gives the federal government, such as regulating interstate commerce, taxing, and spending. The Tenth Amendment reserves other powers to the states and the people."],
+[4,"Supremacy Clause and preemption","The Constitution and valid federal laws are the supreme law of the land. A state law that conflicts with federal law, or intrudes on a field Congress fully occupies, is preempted."],
+[4,"Commerce Clause","Lets Congress regulate commerce with foreign nations, among the states, and with Native American tribes. Courts allow regulation of local activity that, taken together, substantially affects interstate commerce.","Federal minimum wage laws reach local businesses under this power."],
+[4,"Dormant Commerce Clause","Even where Congress hasn't acted, states may not discriminate against out-of-state business or place an undue burden on interstate commerce."],
+[4,"Commercial speech","Advertising and other speech that proposes a transaction. It is protected by the First Amendment, but less than political speech, so the government can restrict false or misleading ads and reasonably regulate truthful ones."],
+[4,"Corporate political speech","Corporations have First Amendment rights to political speech. Citizens United v. FEC (2010) struck down limits on independent corporate spending on elections."],
+[4,"Due process","The Fifth and Fourteenth Amendments bar the government from taking life, liberty, or property without due process. Procedural: notice and a fair hearing. Substantive: the law itself can't be arbitrary."],
+[4,"Equal protection: levels of review","Strict scrutiny for suspect classes like race and national origin, and for fundamental rights. Intermediate scrutiny for sex. Rational basis for most economic and social regulation."],
+[4,"Takings Clause","The government may take private property for public use (eminent domain) only if it pays just compensation."],
+[4,"Taxing and spending power","Congress may tax and spend for the general welfare, and may attach reasonable conditions to federal money given to states."],
+
+// ---------- Ch 8 Torts
+[8,"Tort vs. crime","A tort is a private civil wrong; the injured person sues for damages. A crime is a wrong against society, prosecuted by the government. One act can be both.","An assault can lead to both a criminal case and a civil suit."],
+[8,"Assault and battery","Assault: intentionally causing someone to reasonably fear immediate harmful or offensive contact. Battery: the intentional harmful or offensive contact itself."],
+[8,"False imprisonment","Intentionally confining someone without consent or legal justification. Shopkeeper's privilege lets a merchant detain a suspected shoplifter for a reasonable time, in a reasonable way, with probable cause."],
+[8,"Intentional infliction of emotional distress","Extreme and outrageous conduct that intentionally or recklessly causes severe emotional distress."],
+[8,"Invasion of privacy","Includes intrusion into a person's private affairs, public disclosure of private facts, false light, and using someone's name or likeness for commercial gain without permission."],
+[8,"Defamation","A false statement of fact, communicated to a third person, that harms someone's reputation. Slander is spoken; libel is written or recorded. Public figures must prove actual malice."],
+[8,"Product disparagement","False statements about a business's products or property that cause financial loss. Also called trade libel or slander of title."],
+[8,"Wrongful interference with contracts","A valid contract exists, the defendant knows about it, and the defendant intentionally induces a party to breach it."],
+[8,"Elements of negligence","Duty of care, breach of that duty, causation (actual cause and proximate cause), and damages."],
+[8,"Proximate cause","The harm must be a foreseeable result of the defendant's carelessness. Very remote or bizarre results don't count."],
+[8,"Res ipsa loquitur","\"The thing speaks for itself.\" Negligence is presumed when the injury normally wouldn't happen without negligence and the defendant controlled what caused it."],
+[8,"Defenses to negligence","Contributory negligence (any plaintiff fault bars recovery), comparative negligence (recovery reduced by plaintiff's share), and assumption of the risk (plaintiff knowingly accepted a known danger)."],
+[8,"Strict liability","Liability without fault. Applies to abnormally dangerous activities like blasting or keeping wild animals, and to defective, unreasonably dangerous products."],
+
+// ---------- Ch 9 IP
+[9,"Trademark","A word, symbol, design, or combination that identifies the source of goods. Protected under the federal Lanham Act. Registration can be renewed indefinitely while the mark is used."],
+[9,"Distinctiveness spectrum","From strongest to weakest: fanciful (Kodak), arbitrary (Apple for computers), suggestive, descriptive (protected only with secondary meaning), generic (never protected)."],
+[9,"Trademark infringement","Using a mark so similar to a protected mark that consumers are likely to be confused about the source of the goods."],
+[9,"Trademark dilution","Use of a famous mark in a way that blurs its distinctiveness or tarnishes it, even without competition or confusion."],
+[9,"Trade dress","The overall look of a product or its packaging, such as shape, color, and design, protected like a trademark if distinctive and not functional."],
+[9,"Cybersquatting","Registering a domain name that matches someone else's trademark in bad faith, hoping to sell it back. Prohibited by the Anticybersquatting Consumer Protection Act."],
+[9,"Copyright","Protects original works of authorship fixed in a tangible medium (books, music, software, art). Protects the expression, not the idea. Generally lasts the author's life plus 70 years."],
+[9,"Fair use","A defense allowing limited use of copyrighted work. Courts weigh the purpose (commercial or educational), the nature of the work, the amount used, and the effect on the market for the original."],
+[9,"Digital Millennium Copyright Act (DMCA)","Makes it illegal to get around anti-piracy technology and gives online service providers a safe harbor if they remove infringing material after notice."],
+[9,"Patent","Exclusive right to make, use, and sell an invention that is novel, useful, and nonobvious. Utility patents last 20 years from filing; design patents last 15 years from grant."],
+[9,"Trade secret","Valuable business information kept secret through reasonable efforts, such as formulas or customer lists. Protected as long as it stays secret. Misappropriation is actionable under state law and the Defend Trade Secrets Act."],
+
+// ---------- Ch 37 EEO
+[37,"Title VII of the Civil Rights Act of 1964","Bars employment discrimination based on race, color, religion, sex, or national origin. Covers employers with 15 or more employees, unions, and employment agencies."],
+[37,"Disparate treatment","Intentional discrimination: the employer treats someone worse because of a protected trait."],
+[37,"Disparate impact","A neutral-looking rule that disproportionately excludes a protected group. Unlawful unless the employer shows it is job-related and a business necessity.","A height requirement that screens out most women."],
+[37,"EEOC","The Equal Employment Opportunity Commission enforces federal job discrimination laws. A worker must usually file a charge with it, generally within 180 days (300 in many states), before suing."],
+[37,"Sexual harassment","Quid pro quo: job benefits conditioned on sexual favors. Hostile work environment: severe or pervasive conduct that changes the conditions of work."],
+[37,"Supervisor (for harassment liability)","Someone the employer empowers to take tangible employment actions like hiring, firing, or demoting (Vance v. Ball State). Employers face stricter liability for harassment by supervisors than by coworkers."],
+[37,"Sexual orientation and gender identity","Bostock v. Clayton County (2020) held that firing someone for being gay or transgender is discrimination because of sex under Title VII."],
+[37,"Retaliation","Employers may not punish employees for filing a charge, testifying, or opposing discrimination."],
+[37,"Religious accommodation","Employers must reasonably accommodate employees' religious practices unless doing so would cause undue hardship. Groff v. DeJoy (2023) said undue hardship means substantial increased costs."],
+[37,"Bona fide occupational qualification (BFOQ)","A narrow exception allowing selection based on sex, religion, or national origin when truly necessary for the job. Never available for race."],
+[37,"Affirmative action and reverse discrimination","Plans to increase opportunities for underrepresented groups. Title VII also protects majority-group members from discrimination."],
+[37,"Age Discrimination in Employment Act (ADEA)","Protects workers 40 and older. Applies to employers with 20 or more employees."],
+[37,"Americans with Disabilities Act (ADA)","Bars discrimination against qualified people with disabilities and requires reasonable accommodation unless it causes undue hardship. Covers employers with 15 or more employees."],
+[37,"Equal Pay Act","Requires equal pay for men and women doing substantially equal work in the same workplace, unless the difference is based on seniority, merit, production, or another factor besides sex."],
+[37,"Extraterritorial employment","Title VII, the ADEA, and the ADA protect U.S. citizens working abroad for U.S.-controlled companies, unless obeying them would violate the host country's laws."],
+
+// ---------- Ch 38 Types of business organizations
+[38,"Sole (individual) proprietorship","One person owns and runs the business. Easy to start, owner keeps all profit, income taxed once to the owner, but the owner has unlimited personal liability."],
+[38,"General partnership","Two or more persons carrying on as co-owners a business for profit. Each partner shares management and profits and is personally liable for partnership debts."],
+[38,"Limited liability partnership (LLP)","A partnership where partners are generally not personally liable for other partners' malpractice or the firm's debts. Popular with law and accounting firms."],
+[38,"Limited liability company (LLC)","Owners (members) have limited liability like shareholders and pass-through tax treatment like partners. Flexible management under an operating agreement."],
+[38,"Corporation","A separate legal entity owned by shareholders. Limited liability, perpetual existence, and easy transfer of shares, but C corporation profits are taxed twice."],
+[38,"Joint venture","Two or more parties combine for a single project or limited purpose. Treated much like a partnership for that venture."],
+[38,"Unincorporated association","A group formed for a common purpose that isn't a legal entity, such as a club. Members who authorize or take part in an act can be personally liable."],
+[38,"Cooperative","An organization owned by its members, who pool resources to gain buying or selling power. Profits are shared based on members' use."],
+[38,"Franchise","The franchisor grants the franchisee the right to use its trademark and business system, in exchange for fees and following its standards."],
+[38,"Types of franchises","Distributorship (franchisee sells the franchisor's products), chain-style business (franchisee runs a business under the franchisor's name and system), and manufacturing or processing-plant franchise."],
+[38,"FTC Franchise Rule","Franchisors must give prospective franchisees a Franchise Disclosure Document at least 14 calendar days before they sign or pay."],
+[38,"Franchise termination protections","Many state laws and the federal Automobile Dealers' Day in Court Act require good cause and notice before a franchisor ends or refuses to renew a franchise."],
+[38,"Vicarious liability of franchisors","A franchisor is usually not liable for a franchisee's torts. It may be liable if it controls day-to-day operations or creates apparent agency."],
+
+// ---------- Ch 12 Offer & acceptance
+[12,"Offer","A proposal that shows a serious intent to be bound, has reasonably definite terms, and is communicated to the offeree."],
+[12,"Contractual intention","Judged objectively, by what a reasonable person would think. Jokes, statements made in anger, invitations to negotiate, and most ads are not offers."],
+[12,"Advertisements","Usually invitations to negotiate, not offers. An ad can be an offer if it is specific and limits who can accept (\"first 3 customers\")."],
+[12,"Definiteness","An offer must have terms definite enough for a court to tell what was promised. Courts can fill small gaps; the UCC fills more for sales of goods."],
+[12,"Revocation","The offeror can withdraw the offer any time before acceptance. A revocation is effective when received by the offeree. Option contracts and merchants' firm offers can't be revoked."],
+[12,"Counteroffer","A reply that changes the terms. It rejects the original offer and becomes a new offer."],
+[12,"Rejection","The offeree's refusal ends the offer. It is effective when received by the offeror."],
+[12,"Lapse of time","An offer ends at the time it states, or after a reasonable time if none is stated."],
+[12,"Death, disability, or illegality","An ordinary offer ends automatically if either party dies or becomes incompetent, or if the proposed contract becomes illegal."],
+[12,"Acceptance","The offeree's unconditional assent to the offer's terms. Under the common law mirror image rule, it must match the offer exactly."],
+[12,"Silence as acceptance","Silence is generally not acceptance, unless the parties' past dealings or the offeree's own conduct make it reasonable to treat it that way."],
+[12,"Mailbox rule","An acceptance is effective when sent if the offeree uses an authorized means of communication."],
+[12,"Unilateral contract acceptance","Accepted by completing the requested act, not by promising. Once performance begins, many courts don't let the offeror revoke."],
+[12,"Auctions","With reserve (the default): the seller may withdraw the goods before the hammer falls. Without reserve: once bidding starts, the goods must be sold to the highest bidder."],
+[12,"Clickwrap and browsewrap","Clicking \"I agree\" to online terms is generally a valid acceptance. Terms posted only through a link the user never has to view (browsewrap) are less likely to be enforced."],
+
+// ---------- Ch 13 Capacity & genuine assent
+[13,"Contractual capacity","The legal ability to enter a binding contract. Minors, mentally incompetent persons, and intoxicated persons may lack it."],
+[13,"Minors","A contract with a minor is voidable by the minor. The minor may disaffirm during minority or within a reasonable time after reaching adulthood."],
+[13,"Necessaries","A minor is liable for the reasonable value of necessaries such as food, shelter, clothing, and medical care."],
+[13,"Ratification","After turning 18, a former minor who expressly approves the contract or acts as if bound by it loses the right to disaffirm."],
+[13,"Mentally incompetent persons","Contracts are void if a court has already declared the person incompetent. Otherwise they are voidable if the person couldn't understand the nature of the deal."],
+[13,"Intoxicated persons","A contract may be voidable if the person was so intoxicated they didn't understand they were making a contract."],
+[13,"Unilateral vs. mutual mistake","Unilateral (one side mistaken): usually no relief, unless the other side knew or should have known. Mutual mistake of a basic fact: either side may avoid the contract."],
+[13,"Reformation","A court rewrites a written contract to fix a typo or transcription error so it matches what the parties actually agreed."],
+[13,"Intentional misrepresentation (fraud)","A false statement of material fact, made knowingly with intent to deceive, that the other party justifiably relies on and is harmed by. The contract is voidable and damages are available."],
+[13,"Negligent misrepresentation","A false statement made carelessly, without reasonable care to check it. The contract can be avoided."],
+[13,"Nondisclosure","Silence usually isn't fraud, but there may be a duty to speak when there is a fiduciary relationship, a hidden dangerous defect, or a half-truth."],
+[13,"Puffery and opinion","Sales talk (\"best pizza in town\") and opinions generally can't support a fraud claim, unless given by an expert."],
+[13,"Undue influence","A person in a position of trust or dominance takes unfair advantage of a weaker party. The contract is voidable."],
+[13,"Duress","Agreement forced by a wrongful threat, such as violence or a baseless criminal charge. Economic duress can also qualify. The contract is voidable."],
+
+// ---------- Ch 14 Consideration
+[14,"Consideration","What each party gives up or promises in exchange for the other's promise. It must be bargained for and have legal value (a benefit to the promisor or a detriment to the promisee)."],
+[14,"Gift promises","A promise to make a gift has no consideration and isn't enforceable. A completed gift can't be taken back."],
+[14,"Adequacy of consideration","Courts don't weigh whether the bargain was fair. Grossly inadequate consideration may point to fraud, duress, or unconscionability."],
+[14,"Forbearance","Giving up a legal right, such as agreeing not to sue on a claim made in good faith, is valid consideration."],
+[14,"Preexisting legal obligation","Promising to do what you are already legally bound to do is not consideration.","A contractor demanding extra pay to finish the agreed job."],
+[14,"Past consideration","Something already done before the promise was made can't be consideration for it."],
+[14,"Illusory promise","A promise that doesn't really commit the promisor to anything (\"I'll buy if I feel like it\"). It can't be consideration."],
+[14,"Requirements and output contracts","Promises to buy all you need or sell all you make. Not illusory, because good faith limits the quantity."],
+[14,"Accord and satisfaction","An agreement to settle a claim for a different performance. Paying less on an undisputed (liquidated) debt doesn't discharge it; settling a disputed (unliquidated) debt does."],
+[14,"Promissory estoppel","Enforces a promise without consideration when the promisee reasonably relied on it to their detriment and injustice can be avoided only by enforcing it."],
+[14,"Exceptions to consideration","Charitable pledges, promises to pay debts barred by the statute of limitations, written UCC firm offers, and good-faith UCC contract modifications."],
+
+// ---------- Ch 15 Legality
+[15,"Effect of illegality","An illegal agreement is generally void. Courts leave the parties where they find them (in pari delicto) and won't help either one."],
+[15,"Exceptions to illegality","Relief may be given to a party in a protected class, a party who was not equally at fault or was deceived, or a party who withdraws before the illegal act happens."],
+[15,"Divisible contracts","If the legal and illegal parts can be separated, a court may enforce the legal part."],
+[15,"Contracts to commit crimes or torts","Agreements to commit a crime or civil wrong are void, including agreements to defraud third parties."],
+[15,"Good faith and fairness","Every contract carries an implied duty of good faith and fair dealing in performing it."],
+[15,"Unconscionable clauses","Terms so one-sided they shock the conscience. Procedural: unfair bargaining, fine print, no real choice. Substantive: harsh terms. A court may refuse to enforce them."],
+[15,"Contrary to public policy","Agreements that harm the public interest, like bribing an official or obstructing justice, are void even if no statute bans them."],
+[15,"Gambling, wagers, lotteries","Private gambling agreements are generally unenforceable unless state law authorizes them."],
+[15,"Licensing statutes","If a license is required to protect the public (doctors, lawyers, contractors), an unlicensed person can't enforce the contract. If it only raises revenue, the contract is enforceable."],
+[15,"Restraint of trade","Agreements that unreasonably restrict competition, such as price-fixing, are illegal under antitrust law."],
+[15,"Agreements not to compete","Enforced only if tied to the sale of a business or an employment contract and reasonable in time, geographic area, and scope, to protect a legitimate business interest."],
+[15,"Blue-pencil rule","Some courts trim an overly broad noncompete to a reasonable scope instead of throwing it out."],
+[15,"Usury","Charging more interest than state law allows. Penalties range from losing the excess interest to losing all interest."],
+[15,"Exculpatory clauses","Clauses that excuse a party from liability for its own negligence. Disfavored, and never valid for intentional or grossly negligent harm."],
+
+// ---------- Ch 16 Writing & interpretation
+[16,"Oral contracts","Most contracts are valid even if oral. A writing is required only for the types listed in the statute of frauds."],
+[16,"Statute of frauds categories","Interests in land, contracts that can't be performed within one year, promises to pay another's debt (suretyship), promises made in consideration of marriage, an executor's promise to pay estate debts personally, and sales of goods of $500 or more."],
+[16,"One-year rule","Applies only if performance is impossible within one year from the date of contracting. A lifetime employment contract could end within a year, so it doesn't need a writing."],
+[16,"What the writing must include","The essential terms, signed by the party being sued. It can be a series of notes, emails, or records."],
+[16,"Electronic signatures","The federal E-SIGN Act and state UETA give electronic records and signatures the same effect as paper ones."],
+[16,"Effect of noncompliance","A contract that should have been in writing is unenforceable, not void. If both sides have fully performed, it stands."],
+[16,"Exceptions to the statute of frauds","Partial performance of a land contract (possession plus payment or improvements), promissory estoppel, and the UCC's exceptions for specially made goods, admissions in court, and goods accepted or paid for."],
+[16,"Parol evidence rule","Once the parties write a final, complete contract, earlier or same-time oral or written statements can't be used to change or contradict it."],
+[16,"When parol evidence is allowed","To show fraud, duress, or mistake; to explain ambiguous terms; to fill gaps in an incomplete contract; to prove a later modification; or to show a condition that had to happen first."],
+[16,"Intention of the parties","Courts interpret a contract to carry out what the parties meant, read as a whole, giving words their plain meaning."],
+[16,"Contradictory terms","Handwritten terms beat typed terms, typed beat printed, and words beat figures."],
+[16,"Ambiguity against the drafter","An unclear term is read against the party who wrote the contract."],
+[16,"Course of dealing and usage of trade","Past dealings between the parties and customs in the industry help explain what the terms mean."],
+[16,"Avoidance of hardship","When a term could be read two ways, courts prefer the reading that avoids a harsh or absurd result."],
+
+// ---------- Ch 17 Third persons
+[17,"Third-party beneficiary contract","A contract made to benefit someone who isn't a party to it."],
+[17,"Intended beneficiary","A person the parties meant to benefit. They can sue to enforce the contract.","Life insurance names your sibling as beneficiary."],
+[17,"Incidental beneficiary","Someone who happens to benefit but wasn't the goal. They have no rights under the contract.","A shop owner who would gain customers from a new stadium."],
+[17,"Vesting of beneficiary's rights","Once the beneficiary's rights vest (they learn of and consent to it, rely on it, or sue), the original parties can't change or cancel the contract without the beneficiary's consent, unless the contract reserved that right."],
+[17,"Limitations on beneficiary","The beneficiary's rights are no greater than the contract's. The promisor can raise defenses against the beneficiary that it could raise against the other party."],
+[17,"Assignment","Transfer of contract rights to a third person. The assignor transfers; the assignee receives; the obligor owes the performance."],
+[17,"Notice of assignment","The assignee should notify the obligor. An obligor who pays the assignor before getting notice is discharged."],
+[17,"Assignment of right to money","Rights to receive money, such as accounts receivable, are freely assignable. The UCC overrides most contract clauses that ban assigning payment rights."],
+[17,"Nonassignable rights","Rights can't be assigned if the contract bans it, if assignment would materially change the obligor's duty or risk, or if the contract is for personal services."],
+[17,"Continuing liability of assignor","Assigning a right doesn't free the assignor from its own contract duties."],
+[17,"Assignee takes subject to defenses","The assignee steps into the assignor's shoes. The obligor can raise against the assignee any defense it had against the assignor."],
+[17,"Warranties of assignor","An assignor who is paid implicitly promises that the right exists, is not subject to undisclosed defenses, and won't be impaired by the assignor."],
+[17,"Delegation of duties","Transferring contract duties to someone else. Not allowed if the duty requires personal skill or trust, or if the contract forbids it. The delegator stays liable if the delegate doesn't perform."],
+[17,"Novation","A new agreement, with all parties' consent, that substitutes a new party and releases the original one."],
+
+// ---------- Ch 18 Discharge
+[18,"Condition precedent","An event that must happen before a party has to perform.","A home purchase conditioned on the buyer getting financing."],
+[18,"Condition subsequent","An event that ends an existing duty to perform."],
+[18,"Concurrent conditions","Both parties must perform at the same time, such as payment on delivery."],
+[18,"Discharge by performance","Most contracts end when both parties fully perform what they promised."],
+[18,"Tender","An offer to perform that is ready, willing, and able. If refused, the tendering party is excused and can treat it as breach."],
+[18,"Time of performance","Perform by the date set, or within a reasonable time. Late performance is usually a minor breach unless the contract says \"time is of the essence.\""],
+[18,"Satisfaction clauses","When performance must satisfy a party: for personal taste (portraits) the party's honest judgment controls; for mechanical or commercial work, a reasonable person standard applies."],
+[18,"Substantial performance","Performance with only minor deviations, made in good faith. The other party must pay, minus damages for the defects."],
+[18,"Discharge by agreement","The parties can end duties by rescission, novation, accord and satisfaction, substituted contract, release, or waiver."],
+[18,"Impossibility","Performance is excused when it becomes objectively impossible: death or incapacity of a person whose personal performance was needed, destruction of the specific subject matter, or a change in law making it illegal."],
+[18,"Commercial impracticability","Performance is excused when an unforeseen event makes it extremely more difficult or expensive than anyone expected. Ordinary cost increases don't qualify."],
+[18,"Frustration of purpose","Performance is still possible, but an unforeseen event destroys the reason both parties made the contract.","Renting a window to watch a parade that is canceled."],
+[18,"Temporary impossibility","Suspends the duty to perform until the obstacle ends, unless performing later would be a much heavier burden."],
+[18,"Discharge by operation of law","Duties can end through bankruptcy, the statute of limitations running out, or one party's intentional material alteration of the written contract."],
+
+// ---------- Ch 19 Breach & remedies
+[19,"Breach of contract","Failure to perform a contractual duty when due. A material breach lets the other party stop performing and sue."],
+[19,"Anticipatory breach (repudiation)","A party clearly says or shows, before performance is due, that it won't perform."],
+[19,"Remedies after repudiation","The other party may wait a reasonable time for performance or treat it as a breach and sue right away. The repudiating party may retract unless the other side has relied on it."],
+[19,"Waiver","Giving up a known right, such as accepting late or defective performance without objecting. It may cure the breach."],
+[19,"Reservation of rights","Accepting performance while stating you keep your right to claim damages, so acceptance isn't a waiver."],
+[19,"Compensatory damages","Money that puts the injured party where they would have been if the contract had been performed."],
+[19,"Consequential damages","Indirect losses caused by special circumstances, recoverable only if foreseeable to the breaching party when the contract was made (Hadley v. Baxendale)."],
+[19,"Incidental damages","Reasonable costs of dealing with the breach, such as storing rejected goods or finding a replacement."],
+[19,"Nominal and punitive damages","Nominal: a token amount when there's a breach but no real loss. Punitive: generally not available for breach of contract unless a tort like fraud is also involved."],
+[19,"Mitigation of damages","The injured party must take reasonable steps to keep losses down and can't recover losses it could have avoided."],
+[19,"Specific performance","A court order to actually perform. Used when money is inadequate, such as land or unique goods. Never ordered for personal services."],
+[19,"Injunction","A court order to stop doing something, such as working for a competitor in violation of a valid noncompete."],
+[19,"Reformation","A court rewrites a contract to reflect what the parties actually agreed when the writing contains a mistake."],
+[19,"Liquidated damages clause","Sets damages in advance. Enforced if actual damages were hard to estimate and the amount is reasonable; otherwise it's an unenforceable penalty."],
+[19,"Limitation of remedies and liability","Contracts may limit the remedies available (such as repair or replace only) or cap liability, but not for fraud, gross negligence, or unconscionable terms."],
+
+// ---------- Ch 20 Personal property & bailments
+[20,"Personal property","Anything that can be owned other than land and things attached to it. Tangible (cars, furniture) or intangible (stocks, IP, contract rights)."],
+[20,"Gift requirements","Donor's intent to make a present gift, delivery (actual or symbolic), and acceptance by the donee."],
+[20,"Inter vivos vs. causa mortis gift","Inter vivos: made during life, irrevocable once complete. Causa mortis: made in expectation of imminent death; revoked if the donor survives."],
+[20,"Lost property","Property the owner parted with by accident. The finder has title good against everyone except the true owner. Many states have finder statutes."],
+[20,"Mislaid property","Property intentionally put down and then forgotten. The owner of the place where it was found keeps it for the true owner."],
+[20,"Abandoned property","Property the owner intentionally gave up. The first person to take possession gets title."],
+[20,"Occupation","Taking possession of property no one owns, such as wild animals or abandoned items, gives title."],
+[20,"Tenancy in common","Co-ownership with no right of survivorship. Each owner's share passes to their heirs."],
+[20,"Joint tenancy","Co-ownership with right of survivorship. When one owner dies, their share goes to the surviving owners."],
+[20,"Tenancy by the entirety and community property","Tenancy by the entirety: joint ownership by spouses with survivorship; neither can transfer alone. Community property (some states): property acquired during marriage is owned equally."],
+[20,"Bailment","The owner (bailor) delivers personal property to another (bailee) for a purpose, and the bailee agrees to return it or dispose of it as directed. Title stays with the bailor."],
+[20,"Elements of bailment","Personal property, delivery of possession and control to the bailee, the bailee's acceptance, and an agreement that the property will be returned."],
+[20,"Classes of bailments and duty of care","For the sole benefit of the bailor: slight care. For the sole benefit of the bailee: great care. Mutual benefit (most commercial bailments): ordinary, reasonable care."],
+[20,"Renting space vs. bailment","If you park and keep your keys, you've rented space and there's no bailment. If you hand over the keys to an attendant, it's a bailment."],
+[20,"Burden of proof","Once the bailor proves the property was delivered and wasn't returned or came back damaged, the bailee is presumed negligent and must show it used proper care."],
+[20,"Bailee's lien","A bailee who is owed payment for services on the property, like a repair shop, may keep it until paid."],
+[20,"Contract limits on bailee liability","A bailee may limit its liability by clear, agreed terms, but generally can't excuse its own gross negligence."],
+
+// ---------- Ch 21 Supply chain
+[21,"Warehouser","A business that stores goods for others for pay. It is a bailee that owes reasonable care, and is liable for losses caused by its negligence."],
+[21,"Warehouse receipt","A document of title a warehouser issues for stored goods. A negotiable receipt (\"to the order of\") can be transferred by indorsement; a nonnegotiable one names a specific person."],
+[21,"Document of title","A paper, such as a warehouse receipt or bill of lading, that shows the holder is entitled to receive the goods it covers."],
+[21,"Warehouser's lien","The warehouser can hold and eventually sell the goods to recover unpaid storage charges."],
+[21,"Common carrier","A carrier that offers to transport goods for the general public. It is strictly liable for loss or damage, like an insurer of the goods."],
+[21,"Contract (private) carrier","Carries goods only for those it chooses to contract with. Liable only for failing to use reasonable care."],
+[21,"Bill of lading","A document of title a carrier issues when it receives goods to ship. It acts as a receipt, a contract of carriage, and evidence of title."],
+[21,"Common carrier exceptions","Not liable for losses caused by an act of God, the public enemy, a public authority, the shipper's own act, or the inherent nature of the goods."],
+[21,"Limiting carrier liability","A carrier may limit its liability to a declared value if the shipper had a choice of rates. Interstate shipments fall under the federal Carmack Amendment."],
+[21,"Factor and consignment","A factor is an agent who sells goods for the owner (consignor). In a consignment, the consignee holds goods to sell them, and title stays with the consignor until sale."],
+[21,"Hotelkeeper (innkeeper) liability","Traditionally strictly liable for guests' property. State laws limit that liability, especially when the hotel offers a safe and posts notice."],
+[21,"Hotelkeeper's lien","A hotel can hold a guest's baggage until the bill is paid."],
+
+// ---------- Ch 42 Shareholder rights
+[42,"Shareholder","An owner of shares in a corporation. Owns part of the corporation, not its specific property, and doesn't manage it day to day."],
+[42,"Transfer of shares","Shares are generally freely transferable. Restrictions, like a right of first refusal, are valid if reasonable and noted on the certificate or known to the buyer."],
+[42,"Shareholder meetings","Annual meetings elect directors and vote on major matters. Special meetings may be called for urgent issues. A quorum must be present to act."],
+[42,"Straight vs. cumulative voting","Straight voting: one vote per share per director seat, so the majority elects every director. Cumulative voting: multiply shares by seats and spread or pool the votes, helping minority shareholders win a seat."],
+[42,"Proxy","Written authorization for someone else to vote your shares. Proxy solicitations for public companies are regulated by the SEC."],
+[42,"Voting trust and shareholder agreements","Voting trust: shareholders transfer legal title to a trustee who votes the shares as a block. Shareholder agreements commit members to vote together."],
+[42,"Preemptive rights","The right to buy newly issued shares in proportion to your current holdings so your ownership isn't diluted. Exists only if the articles provide it, in most states."],
+[42,"Inspection of books and records","Shareholders may inspect corporate books and records for a proper purpose related to their interest as shareholders, after written demand."],
+[42,"Dividends","Paid only when the board declares them, and only from funds the law allows. Shareholders generally can't force a dividend unless the board acted in bad faith or abused its discretion."],
+[42,"Illegal dividends","Dividends paid when the corporation is insolvent or would become insolvent. Directors who approve them can be personally liable, and shareholders who knew may have to return them."],
+[42,"Direct vs. derivative suit","Direct: a shareholder sues for harm to themselves, such as being denied the right to vote. Derivative: a shareholder sues on the corporation's behalf for harm to the corporation, and recovery goes to the corporation."],
+[42,"Demand requirement","Before a derivative suit, the shareholder usually must ask the board to sue, unless that demand would be futile."],
+[42,"Shareholder liability","Generally limited to the investment. Exceptions: piercing the corporate veil, watered stock (paying less than the shares' stated value), and knowingly receiving illegal dividends."],
+
+// ---------- Ch 43 Securities regulation
+[43,"Security (Howey test)","An investment contract exists when someone invests money in a common enterprise expecting profits from the efforts of others. Stocks, bonds, and many investment schemes qualify."],
+[43,"Securities Act of 1933","Regulates the initial sale (issuance) of securities. Requires registration with the SEC and a prospectus for buyers, unless an exemption applies."],
+[43,"Registration statement and prospectus","The registration statement filed with the SEC describes the business, the securities, management, and financial statements. The prospectus gives investors that key information."],
+[43,"Exempt securities and transactions","Some securities (like government bonds) and some offerings are exempt: Regulation D private placements, Regulation A small offerings, intrastate offerings, and crowdfunding under the JOBS Act."],
+[43,"Regulation D","Rule 504: offerings up to $10 million in 12 months. Rule 506(b): unlimited amount, no general advertising, accredited investors plus up to 35 sophisticated nonaccredited investors. Rule 506(c): advertising allowed if all buyers are verified accredited investors."],
+[43,"Section 11 liability (1933 Act)","Anyone who buys under a registration statement with a material misstatement or omission can sue the issuer, directors, underwriters, and experts like accountants. Everyone but the issuer can use a due diligence defense."],
+[43,"Securities Exchange Act of 1934","Regulates the trading of securities after issuance, created the SEC, and requires public companies to file periodic reports (10-K annual, 10-Q quarterly, 8-K for major events)."],
+[43,"Rule 10b-5","Bans fraud, material misstatements, and omissions in connection with buying or selling any security. A private plaintiff must prove scienter (intent or recklessness), reliance, and loss."],
+[43,"Insider trading","Trading on material, nonpublic information in breach of a duty. Covers insiders, tippees who know the tip was a breach, and outsiders who misappropriate information (misappropriation theory)."],
+[43,"Section 16(b) short-swing profits","Officers, directors, and owners of more than 10% of a company's stock must return any profit from buying and selling (or selling and buying) its stock within six months, even without inside information."],
+[43,"Sarbanes-Oxley Act (2002)","Requires CEOs and CFOs to certify financial reports, mandates internal controls, and toughens penalties for securities fraud."],
+[43,"State blue sky laws","State securities laws that also regulate offerings and dealers, alongside federal law."],
+
+// ---------- Ch 44 Accountants' liability
+[44,"Standard of care for accountants","Accountants must use the skill and care of a reasonably competent accountant, generally following GAAP and GAAS. Following them isn't a complete defense if the result is still misleading."],
+[44,"Liability to clients","An accountant can be liable to a client for breach of contract, negligence (malpractice), or fraud."],
+[44,"Ultramares (privity) rule","The strictest rule: an accountant is liable for negligence only to the client and those in near-privity whom the accountant knew would rely on the work."],
+[44,"Restatement (Section 552) rule","The majority rule: an accountant is liable for negligence to the client and to a limited group of third parties the accountant knew would rely on the work, even if not named."],
+[44,"Foreseeability rule","The broadest rule, followed in only a few states: liability to any third party the accountant could reasonably foresee would rely on the statements."],
+[44,"Liability for fraud","An accountant who knowingly or recklessly misstates financial information is liable to anyone who reasonably relies on it, regardless of privity."],
+[44,"1933 Act Section 11 and accountants","Accountants who certify financial statements in a registration statement are liable for material misstatements unless they prove due diligence (a reasonable investigation)."],
+[44,"1934 Act liability","Under Section 10(b) and Rule 10b-5, accountants are liable only with scienter. Under Section 18, they are liable for false statements in filed reports unless they acted in good faith."],
+[44,"PCAOB","The Public Company Accounting Oversight Board, created by Sarbanes-Oxley, registers and inspects firms that audit public companies and sets auditing standards."],
+[44,"Auditor independence","Sarbanes-Oxley bars audit firms from providing many non-audit services, such as bookkeeping and financial system design, to public audit clients, and requires audit partner rotation."],
+[44,"Working papers and privilege","An accountant's working papers belong to the accountant, but may not be shared without client consent. There is no federal accountant-client privilege."],
+[44,"Criminal liability","Accountants who willfully violate securities laws or tax laws, or destroy audit records, face fines and prison."],
+
+// ---------- Ch 45 Management of corporations
+[45,"Corporate management structure","Shareholders elect the board of directors. The board sets policy and appoints officers, who run day-to-day operations as agents of the corporation."],
+[45,"Board of directors","Acts as a group at properly called meetings with a quorum, or by unanimous written consent. Individual directors have no power to act alone for the corporation."],
+[45,"Officers","Appointed by the board, such as the CEO, CFO, and secretary. They are agents who can bind the corporation within their actual or apparent authority."],
+[45,"Duty of care","Directors and officers must act in good faith, with the care a reasonably prudent person would use, and make informed decisions."],
+[45,"Business judgment rule","Courts presume directors acted on an informed basis, in good faith, and in the honest belief that the decision helped the company. Bad outcomes alone don't create liability."],
+[45,"Duty of loyalty","Directors and officers must put the corporation's interests ahead of their own. Bans self-dealing, competing with the corporation, and taking corporate opportunities."],
+[45,"Corporate opportunity doctrine","A director or officer may not personally take a business opportunity that belongs to the corporation without first offering it to the corporation."],
+[45,"Conflicting interest transactions","A deal between the corporation and a director's own interests is valid if approved by fully informed disinterested directors or shareholders, or if it's fair to the corporation."],
+[45,"Duty of oversight","Directors must make a good-faith effort to have reporting systems that flag legal and compliance problems (the Caremark standard)."],
+[45,"Exculpation, indemnification, D&O insurance","Articles may eliminate directors' personal liability for breaches of care (not loyalty or bad faith). Corporations may indemnify directors and buy liability insurance for them."],
+[45,"Takeover defenses","Boards may use defenses such as poison pills against hostile takeovers if the response is reasonable in relation to the threat (Unocal). Once a sale is certain, they must get the best price (Revlon)."],
+[45,"Audit committee","Sarbanes-Oxley requires public companies to have an audit committee of independent directors that oversees the outside auditors."],
+
+// ---------- Ch 48 Leases (title guessed)
+[48,"Lease","A contract in which the landlord (lessor) gives the tenant (lessee) the right to possess real property for a period in exchange for rent."],
+[48,"Tenancy for years","Lasts a fixed, stated period, even less than a year. Ends automatically at the end of the term without notice."],
+[48,"Periodic tenancy","Renews automatically for successive periods (often month to month) until either party gives proper notice."],
+[48,"Tenancy at will","Lasts as long as both parties want. Either can end it at any time, though many states now require notice."],
+[48,"Tenancy at sufferance","A tenant stays after the lease ends without the landlord's permission (a holdover tenant)."],
+[48,"Implied warranty of habitability","Landlords of residential property must keep it fit to live in: heat, water, safe wiring, and no serious health hazards."],
+[48,"Covenant of quiet enjoyment","The landlord promises the tenant won't be disturbed in possession by the landlord or anyone with a superior claim."],
+[48,"Constructive eviction","The landlord's failure to keep the premises usable is so serious that the tenant may move out and stop paying rent."],
+[48,"Security deposit","Money the tenant pays to cover unpaid rent or damage. Many states limit the amount and require its return, with an itemized list of deductions, within a set time."],
+[48,"Assignment vs. sublease","Assignment: the tenant transfers the whole remaining lease; the new tenant pays the landlord directly. Sublease: the tenant transfers part of the term or space and stays the sublessee's landlord. Either way, the original tenant stays liable unless released."],
+[48,"Landlord tort liability","Landlords are generally liable for injuries in common areas they control and for hazards they knew about and failed to fix or disclose."],
+[48,"Tenant abandonment and mitigation","When a tenant leaves early, most states require the landlord to make reasonable efforts to re-rent before suing for the remaining rent."],
+[48,"Fair Housing Act","Bars discrimination in renting housing based on race, color, religion, sex, national origin, familial status, or disability."]
+];
+
+// [chapter, question, options, correctIndex, explanation]
+const QUIZ = [
+// Ch 4
+[4,"A state bans trucks over 55 feet long, while all neighboring states allow 65 feet. The rule adds heavy costs for interstate shippers and does little for safety. The best challenge is based on:",["The First Amendment","The dormant Commerce Clause","The Takings Clause","The Tenth Amendment"],1,"A state law that unduly burdens interstate commerce violates the dormant Commerce Clause."],
+[4,"A valid federal law and a state law directly conflict. Which applies?",["The state law, under the Tenth Amendment","The federal law, under the Supremacy Clause","Whichever was passed later","Neither until the Supreme Court rules"],1,"Federal law is supreme, so the conflicting state law is preempted."],
+[4,"A city takes a store's land to build a public road. The owner is entitled to:",["Nothing, if the use is public","Just compensation","A jury trial on whether to sell","Double the market value"],1,"The Takings Clause requires just compensation for property taken for public use."],
+[4,"Most economic regulations challenged under equal protection get which level of review?",["Strict scrutiny","Intermediate scrutiny","Rational basis","None"],2,"Economic regulation only needs a rational connection to a legitimate government purpose."],
+[4,"Compared with political speech, commercial speech receives:",["No First Amendment protection","Equal protection","Less protection","More protection"],2,"Commercial speech is protected, but the government has more room to regulate it."],
+// Ch 8
+[8,"A store employee mops a floor and puts out no warning sign. A customer slips and is hurt. The missing sign is most relevant to which element of negligence?",["Duty","Breach","Damages","Causation"],1,"The store owes customers a duty; failing to warn of a hazard is the breach."],
+[8,"Pat swings at Sam, who ducks and isn't touched. Pat has committed:",["Battery only","Assault only","Assault and battery","Neither"],1,"Fear of immediate contact is assault. No contact means no battery."],
+[8,"A store detains a suspected shoplifter for three hours in a locked room without calling police. The store is most likely liable for:",["Defamation","False imprisonment","Battery","Nothing, under shopkeeper's privilege"],1,"Shopkeeper's privilege covers only a reasonable detention. Three hours locked up is unreasonable."],
+[8,"In a comparative negligence state, a plaintiff with $100,000 in damages is 30% at fault. Recovery is:",["$0","$30,000","$70,000","$100,000"],2,"Damages are reduced by the plaintiff's share of fault."],
+[8,"A company blasting rock for a road damages nearby homes despite using every precaution. The company is:",["Not liable, since it wasn't careless","Strictly liable","Liable only if a permit was missing","Liable only for punitive damages"],1,"Blasting is abnormally dangerous, so strict liability applies regardless of care."],
+[8,"A competitor falsely tells customers that a rival's products contain lead, causing lost sales. This is:",["Product disparagement","Invasion of privacy","False imprisonment","Wrongful interference with a contract"],0,"False statements about a business's products causing economic loss are product disparagement."],
+// Ch 9
+[9,"Which mark is the strongest and easiest to protect?",["A generic term","A descriptive term","An arbitrary or fanciful term","A geographic term"],2,"Fanciful and arbitrary marks are inherently distinctive."],
+[9,"A secret soda formula that a company guards closely is best protected as:",["A patent","A copyright","A trade secret","A trademark"],2,"Trade secrets last as long as the secret is kept, unlike a 20-year patent that requires public disclosure."],
+[9,"A utility patent generally lasts:",["Life of inventor plus 70 years","20 years from filing","15 years from grant","Forever if renewed"],1,"Utility patents run 20 years from the filing date."],
+[9,"A teacher copies two pages of a novel for a class discussion. The best defense to copyright infringement is:",["First sale","Fair use","Independent creation","Laches"],1,"Limited educational use of a small portion weighs toward fair use."],
+[9,"Someone registers a famous company's name as a domain name and offers to sell it to the company for $50,000. This is:",["Fair use","Cybersquatting","Trade dress infringement","Patent infringement"],1,"Bad-faith registration of a trademark as a domain to profit from it is cybersquatting."],
+// Ch 37
+[37,"An employer requires all warehouse applicants to lift 100 pounds, though the job only involves lifting 30. Women are hired at far lower rates. The best claim is:",["Disparate treatment","Disparate impact","Retaliation","Quid pro quo harassment"],1,"A neutral rule with a disproportionate effect that isn't a business necessity is disparate impact."],
+[37,"Which can never be a bona fide occupational qualification?",["Sex","Religion","National origin","Race"],3,"Title VII allows no BFOQ based on race."],
+[37,"An employee files an EEOC charge and is moved to the night shift a week later as punishment. This is:",["Lawful at-will action","Retaliation","Disparate impact","Constructive discharge"],1,"Punishing someone for filing a charge is retaliation, which Title VII prohibits."],
+[37,"Under Bostock v. Clayton County, firing an employee for being transgender is:",["Legal under federal law","Sex discrimination under Title VII","Covered only by the ADA","Covered only by state law"],1,"The Supreme Court held it is discrimination because of sex."],
+[37,"The ADEA protects workers who are at least:",["18","40","55","65"],1,"The ADEA protects employees 40 and older."],
+[37,"A worker with a disability asks for a modified schedule that would cost the employer very little. Under the ADA the employer must generally:",["Refuse, to treat everyone the same","Provide it as a reasonable accommodation","Provide it only if the worker pays","Fire the worker if it can't be done for free"],1,"Reasonable accommodations are required unless they cause undue hardship."],
+// Ch 38
+[38,"Which form of business gives the owner unlimited personal liability and the simplest setup?",["LLC","Corporation","Sole proprietorship","LLP"],2,"A sole proprietor is personally liable for all business debts."],
+[38,"Two companies team up only to build one stadium, sharing profits and losses. This is best described as a:",["Cooperative","Joint venture","Franchise","Corporation"],1,"A joint venture is a partnership-like arrangement for a single project."],
+[38,"How many days before signing must a franchisor give the Franchise Disclosure Document?",["3 business days","7 days","14 calendar days","30 days"],2,"The FTC Franchise Rule requires at least 14 calendar days."],
+[38,"A customer is hurt at a franchised burger restaurant. The franchisor is most likely liable if it:",["Licensed its trademark","Collected royalties","Controlled the franchisee's daily operations and safety practices","Approved the restaurant's location"],2,"Control over day-to-day operations can make the franchisor vicariously liable."],
+[38,"Which entity offers limited liability and pass-through taxation by default?",["General partnership","C corporation","LLC","Sole proprietorship"],2,"LLCs combine limited liability with pass-through tax treatment."],
+// Ch 12
+[12,"A store's newspaper ad says \"Winter coats, $50.\" A customer arrives after all are sold. Is the store in breach?",["Yes, the ad was an offer","No, the ad was an invitation to negotiate","Yes, under the mailbox rule","No, because ads must be in writing"],1,"Ads are generally invitations to negotiate unless they are specific and limit who may accept."],
+[12,"Ana offers to sell her car for $5,000. Ben replies, \"I'll take it for $4,500.\" Ana's offer is:",["Accepted","Terminated by counteroffer","Still open","Converted to an option"],1,"A counteroffer rejects the original offer."],
+[12,"An offeree mails an acceptance Monday. The offeror's revocation arrives Tuesday. The acceptance arrives Wednesday. Result?",["No contract; the revocation came first","Contract formed Monday","Contract formed Wednesday","No contract unless signed"],1,"Under the mailbox rule, acceptance is effective when sent."],
+[12,"An offer states no deadline. Two years later the offeree tries to accept. Most likely:",["A contract forms","The offer lapsed after a reasonable time","The offeror must honor it","It is an option contract"],1,"Offers with no stated deadline end after a reasonable time."],
+[12,"At an auction with reserve, the auctioneer pulls an item after bidding starts. The high bidder:",["Can force the sale","Has no claim","Gets damages","Gets the item at the reserve price"],1,"In an auction with reserve, bids are offers and the seller may withdraw the goods before the hammer falls."],
+// Ch 13
+[13,"A 16-year-old buys a laptop and wants to return it a month later. Generally:",["The contract is void","The minor may disaffirm","The minor is bound","Only the seller may cancel"],1,"Contracts with minors are voidable by the minor."],
+[13,"A 17-year-old rents an apartment because they have nowhere else to live, then stops paying. The minor is liable for:",["Nothing","The full lease amount","The reasonable value of the housing","Double rent"],2,"Shelter is a necessary, so the minor owes its reasonable value."],
+[13,"A seller says a house has no termite damage, knowing it does. The buyer relies on this. The contract is:",["Void","Voidable by the buyer","Fully enforceable","Voidable by the seller"],1,"Fraud makes the contract voidable by the deceived party."],
+[13,"Both buyer and seller believe a painting is a copy, but it is an original worth millions. This is:",["Unilateral mistake","Mutual mistake of fact","Fraud","Puffery"],1,"A shared mistake about a basic fact allows rescission."],
+[13,"A typist enters $15,000 instead of the agreed $150,000. The best remedy is:",["Rescission","Reformation","Specific performance","Punitive damages"],1,"Reformation fixes a written contract to match the actual agreement."],
+// Ch 14
+[14,"A neighbor rescues a child, and the parent later promises to pay $500. The promise is unenforceable because:",["The parent lacked capacity","It is past consideration","It is illegal","It isn't in writing"],1,"The rescue happened before the promise, so it wasn't bargained for."],
+[14,"A builder agrees to build a garage for $20,000, then demands $25,000 to finish. The owner agrees but later refuses to pay the extra. Why?",["Preexisting duty rule","Statute of frauds","Promissory estoppel","Mailbox rule"],0,"The builder was already obligated to finish, so there's no new consideration."],
+[14,"Which is valid consideration?",["A promise to give a birthday gift","Agreeing not to file a good-faith lawsuit","Doing something you already owe","A promise to buy \"if I want to\""],1,"Forbearance from a good-faith legal claim is valid consideration."],
+[14,"A grandmother promises her grandson $10,000 to quit his job. He quits, relying on it, and she refuses to pay. His best theory is:",["Accord and satisfaction","Promissory estoppel","Unconscionability","Novation"],1,"Reasonable detrimental reliance on a promise supports promissory estoppel."],
+[14,"A debtor owes an undisputed $1,000 and the creditor accepts $600 \"in full payment.\" Can the creditor still collect $400?",["No, it's accord and satisfaction","Yes, partial payment of a liquidated debt isn't consideration","No, the creditor waived it","Only in court"],1,"Paying less on an undisputed debt gives no consideration for releasing the rest."],
+// Ch 15
+[15,"An unlicensed electrician (license required for public safety) does work and isn't paid. Can the electrician sue?",["Yes, for the full price","No, the contract is unenforceable","Yes, but only for materials","Yes, if the work was good"],1,"A license required to protect the public makes unlicensed contracts unenforceable."],
+[15,"A noncompete bars a hair stylist from working anywhere in the U.S. for 20 years. A court would most likely:",["Enforce it fully","Find it unreasonable, or trim it if the state allows","Award punitive damages","Require the stylist to pay a penalty"],1,"Noncompetes must be reasonable in time and place; this one is far too broad."],
+[15,"Two parties agree to fix prices. One later sues to enforce the deal. The court will:",["Enforce it","Leave the parties where it finds them","Award damages to both","Reform the deal"],1,"Illegal agreements are void, and courts won't help either side."],
+[15,"A clause in a gym contract says the gym isn't liable even for its intentional harm to members. That clause is:",["Enforceable","Unenforceable as against public policy","Enforceable only if signed","Enforceable only for adults"],1,"Exculpatory clauses can't excuse intentional or grossly negligent conduct."],
+[15,"A lender charges interest above the state's legal maximum. This is:",["Usury","Unconscionability","Duress","A penalty clause"],0,"Charging more than the legal interest rate is usury."],
+// Ch 16
+[16,"Which of these must be evidenced by a writing?",["A six-month job","A sale of a $300 bike","A contract to sell land","A promise to paint a house next week"],2,"Contracts for interests in land fall within the statute of frauds."],
+[16,"An oral contract to employ someone \"for life\" is:",["Unenforceable under the one-year rule","Enforceable, since it could end within a year","Void","Enforceable only if notarized"],1,"The worker could die within a year, so it isn't within the one-year rule."],
+[16,"Two parties sign a final written contract for $10,000. One claims they orally agreed beforehand on $8,000. The court will likely:",["Accept the oral evidence","Exclude it under the parol evidence rule","Split the difference","Void the contract"],1,"The parol evidence rule bars earlier statements that contradict a final writing."],
+[16,"A printed form says delivery is due June 1, but a handwritten note says June 15. Which controls?",["June 1","June 15","Neither; the contract fails","Whichever is earlier"],1,"Handwritten terms control over printed ones."],
+[16,"A contract that should have been in writing but wasn't is:",["Void","Voidable by either party","Unenforceable","Illegal"],2,"Noncompliance makes it unenforceable, not void."],
+// Ch 17
+[17,"A city hires a contractor to build a park. A nearby café expects more business. If the contractor breaches, can the café sue?",["Yes, as an intended beneficiary","No, it is an incidental beneficiary","Yes, as an assignee","Only if the city agrees"],1,"The café benefits only incidentally, so it has no rights."],
+[17,"Alex owes Beth $500. Beth assigns the right to Carl, but nobody tells Alex, who pays Beth. Does Alex owe Carl?",["Yes","No, Alex is discharged since he had no notice","Only half","Only if Beth refuses to pay Carl"],1,"An obligor who pays the assignor before notice of assignment is discharged."],
+[17,"A famous artist agrees to paint a portrait and delegates the job to a student. The client:",["Must accept","Can object, because the duty is personal","Must pay double","Can only sue the student"],1,"Duties requiring personal skill can't be delegated without consent."],
+[17,"A contractor delegates a paving job to another company, which botches it. Who can the owner sue?",["Only the delegate","The original contractor, who stays liable","No one","Only the delegate's insurer"],1,"A delegating party remains liable unless there's a novation."],
+[17,"Which would release the original party from its obligations entirely?",["Assignment","Delegation","Novation","Notice"],2,"A novation substitutes a new party with everyone's consent and releases the old one."],
+// Ch 18
+[18,"A house sale is \"subject to the buyer obtaining a mortgage within 30 days.\" This is a:",["Condition subsequent","Condition precedent","Concurrent condition","Waiver"],1,"The buyer's duty to buy arises only after financing is obtained."],
+[18,"A builder finishes a house but uses a slightly different pipe brand of equal quality. The owner must:",["Pay nothing","Pay the price minus any damages","Rescind","Get specific performance"],1,"This is substantial performance."],
+[18,"A singer hired for a concert dies before the date. The contract is:",["Breached by the estate","Discharged by impossibility","Assigned to another singer","Suspended for one year"],1,"Death of a person whose personal performance is required makes performance impossible."],
+[18,"A supplier's costs rise 10% because of ordinary inflation. Can it avoid the contract?",["Yes, impracticability","No, ordinary cost increases are foreseeable","Yes, frustration of purpose","Yes, temporary impossibility"],1,"Impracticability requires an unforeseen, extreme change, not ordinary price increases."],
+[18,"Parties agree to cancel their contract and return what each received. This is:",["Novation","Rescission","Accord","Reformation"],1,"Mutual rescission discharges the contract by agreement."],
+// Ch 19
+[19,"In March, a supplier announces it won't deliver goods due in June. The buyer may:",["Only wait until June","Sue immediately for anticipatory breach","Do nothing","Only seek punitive damages"],1,"Anticipatory repudiation lets the other party treat it as a breach right away."],
+[19,"A tenant leaves early. The landlord makes no effort to re-rent for a year and sues for all rent. Recovery is limited by:",["The parol evidence rule","The duty to mitigate","Reformation","Waiver"],1,"The landlord had to make reasonable efforts to reduce losses."],
+[19,"A seller refuses to convey a specific house. The buyer's best remedy is:",["Nominal damages","Specific performance","Punitive damages","Injunction against the buyer"],1,"Land is unique, so specific performance is available."],
+[19,"A mill's broken shaft is delivered late and the mill loses profits. The carrier didn't know the mill was shut down. Lost profits are:",["Recoverable as compensatory damages","Not recoverable because they weren't foreseeable","Recoverable as punitive damages","Always recoverable"],1,"Consequential damages require foreseeability at contracting (Hadley v. Baxendale)."],
+[19,"A contract sets damages for late completion at $1 million per day on a $50,000 job. Likely result?",["Enforced as liquidated damages","Unenforceable penalty","Converted to nominal damages","Enforced only if notarized"],1,"An amount far out of proportion to likely harm is a penalty."],
+// Ch 20
+[20,"A shopper finds a wallet on a store's checkout counter, apparently set down and forgotten. Who has the better right to hold it for the owner?",["The shopper","The store","The first police officer","Whoever posts a notice first"],1,"Mislaid property goes to the owner of the premises to hold for the true owner."],
+[20,"Grandpa, near death, gives his watch to his grandson, then recovers. Grandpa:",["Can't get it back","Can revoke the gift causa mortis","Must pay the grandson","Owns it jointly with the grandson"],1,"A gift causa mortis is revoked if the donor survives."],
+[20,"You hand your car keys to a valet who parks the car. This is:",["Renting space","A bailment for mutual benefit","A gift","A sale"],1,"Delivering control and possession for pay creates a mutual-benefit bailment requiring reasonable care."],
+[20,"Two siblings own land as joint tenants. One dies with a will leaving everything to a friend. Who owns the land?",["The friend and the surviving sibling","The surviving sibling alone","The estate","The friend alone"],1,"Right of survivorship passes the share to the surviving joint tenant, regardless of the will."],
+[20,"A dry cleaner returns a coat badly damaged and can't explain why. What happens?",["The owner must prove exactly how it was damaged","The cleaner is presumed negligent and must show it used proper care","No one is liable","The owner must sue the manufacturer"],1,"Once the bailor shows delivery and damaged return, the burden shifts to the bailee."],
+[20,"A friend borrows your bike for free, for their own use. The friend owes:",["Slight care","Ordinary care","Great care","No care"],2,"A bailment for the sole benefit of the bailee requires great care."],
+// Ch 21
+[21,"A common carrier's truck is struck by lightning and the cargo burns. The carrier is:",["Strictly liable","Not liable, act of God","Liable for half","Liable only if insured"],1,"Acts of God are an exception to a common carrier's strict liability."],
+[21,"A shipper sends live fish that die from natural causes during normal transport. The carrier is:",["Liable as an insurer","Not liable, inherent nature of the goods","Liable only for shipping costs","Liable under the warehouse rules"],1,"Loss caused by the inherent nature of the goods is an exception."],
+[21,"Which document does a carrier issue when it receives goods for shipment?",["Warehouse receipt","Bill of lading","Promissory note","Bill of sale"],1,"A bill of lading is the carrier's receipt, contract, and document of title."],
+[21,"A warehouser's standard of care for stored goods is:",["Strict liability","Reasonable care","No duty","Slight care"],1,"Warehousers are bailees who owe reasonable care."],
+[21,"A hotel guest leaves jewelry in the room though the hotel posted notice that a safe was available. Most state laws:",["Make the hotel fully liable","Limit or eliminate the hotel's liability","Make the guest pay a fine","Require the hotel to pay double"],1,"Statutes limit hotel liability when a safe is offered and notice is posted."],
+// Ch 42
+[42,"A minority shareholder owns 30% of shares and 3 director seats are up. Which voting method gives the minority the best chance at a seat?",["Straight voting","Cumulative voting","Proxy voting","Voice vote"],1,"Cumulative voting lets the minority pool all its votes on one candidate."],
+[42,"A shareholder wants to buy enough of a new stock issue to keep a 10% stake. This right is:",["Preemptive right","Appraisal right","Inspection right","Proxy right"],0,"Preemptive rights protect against dilution, if the articles provide them."],
+[42,"A shareholder sues directors for wasting corporate assets. Any recovery goes to:",["The shareholder","The corporation","The directors","All creditors"],1,"This is a derivative suit; recovery belongs to the corporation."],
+[42,"Can shareholders force the board to declare a dividend?",["Yes, whenever profits exist","Generally no, unless the board acted in bad faith","Yes, by majority vote","Yes, every year by law"],1,"Declaring dividends is up to the board's business judgment."],
+[42,"A shareholder demands to inspect corporate records to find a mailing list to sell to marketers. The corporation may:",["Never refuse","Refuse, because the purpose isn't proper","Refuse only with a court order","Charge a fee and allow it"],1,"Inspection requires a proper purpose related to the shareholder's interest."],
+// Ch 43
+[43,"Investors buy interests in an orange grove that a company will tend and sell, sharing profits. Under Howey, these interests are:",["Not securities","Securities (investment contracts)","Commodities only","Real estate only"],1,"Money invested in a common enterprise with profits from others' efforts is a security."],
+[43,"Which law mainly governs the initial public offering of stock?",["Securities Exchange Act of 1934","Securities Act of 1933","Sarbanes-Oxley Act","Sherman Act"],1,"The 1933 Act governs issuing securities."],
+[43,"A director buys company stock in January and sells it in April at a profit, with no inside information. Under Section 16(b), the director:",["Keeps the profit","Must return the profit to the company","Is guilty of insider trading","Owes a fine to the SEC only"],1,"Short-swing profits within six months by insiders must be returned, regardless of intent."],
+[43,"An employee tells a friend about an unannounced merger. The friend buys stock. The friend is liable as a:",["Section 16 insider","Tippee","Underwriter","Proxy holder"],1,"Tippees who know the tip came from a breach of duty are liable under Rule 10b-5."],
+[43,"Under Sarbanes-Oxley, who must certify a public company's financial reports?",["Outside auditors only","The CEO and CFO","All shareholders","The SEC"],1,"SOX requires CEO and CFO certification."],
+// Ch 44
+[44,"Under the Restatement (Section 552) approach, an accountant who negligently prepares statements is liable to:",["Only the client","The client and a limited group of third parties it knew would rely","Anyone in the world","No one"],1,"The Restatement extends liability to known users or a known class of users."],
+[44,"Which approach is the most restrictive for third-party negligence claims against accountants?",["Foreseeability","Restatement","Ultramares privity","Strict liability"],2,"Ultramares limits liability to the client and those in near-privity."],
+[44,"An accountant knowingly certifies false financials. Who can sue for fraud?",["Only the client","Anyone who reasonably relied","Only the SEC","Only shareholders of record"],1,"Fraud liability extends to all reasonably relying third parties."],
+[44,"To be liable under Rule 10b-5, an accountant must have acted with:",["Ordinary negligence","Scienter","Privity","Strict liability"],1,"Rule 10b-5 requires intent or recklessness."],
+[44,"Which body oversees auditors of public companies?",["FASB","PCAOB","FTC","EEOC"],1,"Sarbanes-Oxley created the PCAOB."],
+// Ch 45
+[45,"Directors make an informed, good-faith decision to open a new plant, and it loses money. Shareholders sue. The directors are likely protected by:",["The business judgment rule","Respondeat superior","Promissory estoppel","Section 16(b)"],0,"Courts don't second-guess informed, good-faith business decisions."],
+[45,"A director learns of a valuable property the corporation needs and buys it personally without telling the board. This breaches:",["The duty of care","The duty of loyalty (corporate opportunity)","The business judgment rule","The duty to mitigate"],1,"Taking a corporate opportunity is a breach of loyalty."],
+[45,"Who elects the board of directors?",["Officers","Shareholders","Employees","The state"],1,"Shareholders elect directors; directors appoint officers."],
+[45,"A corporation's articles may eliminate directors' personal liability for:",["Breaches of the duty of care","Breaches of loyalty","Bad faith acts","Intentional misconduct"],0,"Exculpation clauses cover care, not loyalty or bad faith."],
+[45,"A contract between the corporation and a company owned by one director is most likely valid if:",["The director votes for it","Disinterested directors approve it after full disclosure","It is kept secret","The CEO signs it"],1,"Approval by informed, disinterested directors or shareholders, or fairness, saves a conflicting interest deal."],
+// Ch 48
+[48,"A lease runs from January 1 to December 31. At the end:",["The tenant must give 30 days' notice","It ends automatically","It renews month to month","The landlord must sue to end it"],1,"A tenancy for years ends on its stated date without notice."],
+[48,"An apartment has no heat in winter, and the landlord won't fix it. The tenant may claim breach of:",["The implied warranty of habitability","The parol evidence rule","The tenancy at will","The statute of frauds"],0,"Residential landlords must keep premises fit to live in."],
+[48,"A tenant transfers the entire remaining lease to a new tenant. This is:",["A sublease","An assignment","A novation","An eviction"],1,"Transferring the whole remaining interest is an assignment."],
+[48,"A tenant stays after the lease ends without permission. This is a:",["Periodic tenancy","Tenancy at sufferance","Tenancy at will","Tenancy for years"],1,"A holdover without permission is a tenancy at sufferance."],
+[48,"A landlord's failure to fix a flooded basement makes the unit unusable, and the tenant moves out. The tenant can claim:",["Abandonment","Constructive eviction","Waste","Adverse possession"],1,"Conditions that make the premises unusable amount to constructive eviction."]
+];
+
+const NAMES = {1:"exam one",2:"exam two",3:"exam three",4:"exam four"};
+const RESOURCES = {
+  1:{kind:"link", url:"https://mymedia.gonzaga.edu/media/t/1_nynzy74q"},
+  2:{kind:"link", url:"https://mymedia.gonzaga.edu/media/t/1_5lx69s8j"},
+  3:{kind:"video", src:"videos/exam3-review.mp4"},
+  4:{kind:"video", src:"videos/exam4-review.mp4"}
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let known = new Set(store.get("bl-known", []));
+const cardId = c => c[0]+"|"+c[1];
+
+function route(){
+  const m = location.hash.match(/^#exam-(\d)$/);
+  if(m && EXAMS[m[1]]) renderExam(+m[1]); else renderHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+function renderHome(){
+  document.title = "BMIS 235 Exam Prep";
+  $("#app").innerHTML = `
+    <section style="background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+      <figure style="margin:0;display:grid;gap:6px;justify-items:center;flex:0 0 auto">
+        <img src="images/hackney.jpg" alt="Professor Donald Hackney" width="150" height="150" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--navy);box-shadow:0 0 0 3px var(--red)">
+        <figcaption class="meta" style="text-align:center">Professor Donald Hackney</figcaption>
+      </figure>
+      <div style="display:grid;gap:8px;flex:1 1 300px;min-width:0">
+      <span class="label">A note before you start</span>
+      <p style="margin:0;font-size:1.08rem;max-width:68ch">This class is incredibly hard. I was overconfident and lacking in my study methods, and on the first exam I got a 76. I was absolutely not cool with this score, and if you let it this class can be a GPA killer. So, this is how to study for this class! I got a 91 on the second one, so I am a credible source. Remember, if he says "this is not on the test as a list"... believe him</p>
+      </div>
+    </section>
+    <div class="exams">${Object.entries(EXAMS).map(([n,e])=>{
+      const cards = CARDS.filter(c=>e.chapters.includes(c[0]));
+      const k = cards.filter(c=>known.has(cardId(c))).length;
+      return `<a class="exam-tile" href="#exam-${n}">
+        <h2>${NAMES[n]}</h2>
+        <ol>${e.chapters.map(ch=>`<li><span class="chnum">Ch ${ch}</span><span>${esc(CHAPTERS[ch])}</span></li>`).join("")}</ol>
+        <div class="tile-foot"><span class="meta">${cards.length} cards · ${QUIZ.filter(q=>e.chapters.includes(q[0])).length} questions · ${k} mastered</span><span class="go">Study →</span></div>
+      </a>`}).join("")}</div>
+    <div class="note"><b>Check against your book:</b> chapter titles match the 24th edition table of contents. All definitions and questions are written for this site, not copied from the textbook, so check anything that looks off against the book and your professor's guides.</div>
+    <footer>Progress is saved in this browser only.</footer>`;
+}
+
+let state = {exam:0, sel:new Set(), mode:"guide"};
+function renderExam(n){
+  const e = EXAMS[n];
+  if(state.exam!==n){ state = {exam:n, sel:new Set(store.get("bl-sel-"+n, e.chapters)), mode:store.get("bl-mode","guide")}; }
+  document.title = `${NAMES[n].replace(/\b\w/g,c=>c.toUpperCase())} · BMIS 235 Exam Prep`;
+  const r = RESOURCES[n];
+  const resource = r.kind==="link"
+    ? `<p style="margin:0">Watch your professor's review for this exam on Gonzaga MyMedia (you may need to sign in).</p><a class="btnlink" href="${r.url}" target="_blank" rel="noopener">${NAMES[n]} ↗</a>`
+    : `<video controls preload="metadata" src="${r.src}"></video><a class="btnlink" href="${r.src}" target="_blank" rel="noopener">${NAMES[n]} ↗</a>`;
+  $("#app").innerHTML = `
+    <a class="back" href="#home">← All exams</a>
+    <div style="display:grid;gap:4px"><span class="label">Chapters ${e.chapters.join(", ")}</span><h2 style="font-size:2rem;text-transform:capitalize">${NAMES[n]}</h2></div>
+    <section class="resource"><h3>Professor's study guide</h3>${resource}</section>
+    <div><div class="label" style="margin-bottom:8px">Chapters to study</div><div class="chips" id="chips"></div></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-mode="guide">Study guide</button>
+      <button class="tab" role="tab" data-mode="cards">Flashcards</button>
+      <button class="tab" role="tab" data-mode="quiz">Practice quiz</button>
+    </div>
+    <section id="view"></section>`;
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{state.mode=t.dataset.mode; store.set("bl-mode",state.mode); renderMode();});
+  renderChips(); renderMode();
+}
+function renderChips(){
+  const e = EXAMS[state.exam], box=$("#chips"); box.innerHTML="";
+  const allOn = state.sel.size===e.chapters.length;
+  const all=document.createElement("button"); all.className="chip"; all.textContent="All chapters"; all.setAttribute("aria-pressed",allOn);
+  all.onclick=()=>{state.sel = allOn?new Set():new Set(e.chapters); selChanged()}; box.appendChild(all);
+  for(const ch of e.chapters){
+    const b=document.createElement("button"); b.className="chip"; b.setAttribute("aria-pressed",state.sel.has(ch));
+    b.textContent=`Ch ${ch} · ${CHAPTERS[ch].replace(/:.*/,"")}`;
+    b.onclick=()=>{state.sel.has(ch)?state.sel.delete(ch):state.sel.add(ch); selChanged()}; box.appendChild(b);
+  }
+}
+function selChanged(){ store.set("bl-sel-"+state.exam,[...state.sel]); renderChips(); renderMode(); }
+function chaptersOn(){ return EXAMS[state.exam].chapters.filter(c=>state.sel.has(c)); }
+function renderMode(){
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.mode===state.mode));
+  ({guide:renderGuide, cards:renderCardsView, quiz:renderQuizSetup})[state.mode]();
+}
+
+// ---------- study guide
+function renderGuide(){
+  const chs = chaptersOn();
+  $("#view").innerHTML = chs.length ? `<div class="guide">${chs.map(ch=>`
+    <div class="gch">
+      <h3><span class="chnum">Ch ${ch}</span>${esc(CHAPTERS[ch])}</h3>
+      ${UNSURE[ch]?`<div class="unsure">${esc(UNSURE[ch])}</div>`:""}
+      <dl>${CARDS.filter(c=>c[0]===ch).map(c=>`<div class="item"><dt>${esc(c[1])}</dt><dd>${esc(c[2])}${c[3]?`<div class="ex">Example: ${esc(c[3])}</div>`:""}</dd></div>`).join("")}</dl>
+    </div>`).join("")}</div>` : `<p>Pick at least one chapter above.</p>`;
+}
+
+// ---------- flashcards
+let deck=[], idx=0, flipped=false;
+function renderCardsView(){
+  $("#view").innerHTML = `
+    <div style="display:grid;gap:14px">
+      <div class="row"><span class="meta" id="card-pos"></span><span class="spacer"></span>
+        <label class="meta"><input type="checkbox" id="only-review"> Only cards I'm still learning</label>
+        <button class="btn" id="shuffle">Shuffle</button></div>
+      <button class="card" id="card" aria-live="polite"></button>
+      <div class="row"><button class="btn" id="prev">← Back</button><span class="spacer"></span>
+        <button class="btn bad" id="again">Still learning</button><button class="btn good" id="know">Got it</button></div>
+      <div class="row"><span class="meta" id="mastery"></span><span class="spacer"></span><button class="btn" id="reset" style="font-size:.8rem;padding:5px 10px">Reset this exam's progress</button></div>
+      <div class="bar"><i id="mastery-bar"></i></div>
+      <p class="meta" style="margin:0">Keys: Space flips · ← → move · 1 still learning · 2 got it</p>
+    </div>`;
+  $("#card").onclick=()=>{flipped=!flipped; drawCard()};
+  $("#prev").onclick=()=>move(-1);
+  $("#know").onclick=()=>mark(true);
+  $("#again").onclick=()=>mark(false);
+  $("#shuffle").onclick=()=>buildDeck(true);
+  $("#only-review").onchange=()=>buildDeck();
+  $("#reset").onclick=()=>{CARDS.filter(c=>EXAMS[state.exam].chapters.includes(c[0])).forEach(c=>known.delete(cardId(c))); store.set("bl-known",[...known]); buildDeck()};
+  buildDeck();
+}
+function buildDeck(shuffle){
+  const chs=chaptersOn(), only=$("#only-review").checked;
+  deck = CARDS.filter(c=>chs.includes(c[0]) && (!only || !known.has(cardId(c))));
+  if(shuffle) deck.sort(()=>Math.random()-.5);
+  idx=0; flipped=false; drawCard();
+}
+function drawCard(){
+  const el=$("#card"), pool=CARDS.filter(c=>chaptersOn().includes(c[0]));
+  const k=pool.filter(c=>known.has(cardId(c))).length;
+  $("#mastery").textContent=`${k} of ${pool.length} marked "got it"`;
+  $("#mastery-bar").style.width = pool.length?(k/pool.length*100)+"%":"0";
+  const off=!deck.length; ["prev","again","know"].forEach(i=>$("#"+i).disabled=off);
+  el.classList.toggle("back-side", flipped && !off);
+  if(off){
+    el.innerHTML=`<div class="term">${state.sel.size?"Nothing left to review":"Pick a chapter above"}</div><div class="hint">${state.sel.size?"You've marked every card in these chapters. Uncheck the filter or reset progress to go again.":"Choose one or more chapters to start."}</div>`;
+    $("#card-pos").textContent=""; return;
+  }
+  const c=deck[idx];
+  $("#card-pos").textContent=`Card ${idx+1} / ${deck.length} · Ch ${c[0]}`;
+  el.innerHTML = flipped
+    ? `<div class="label">${esc(c[1])}</div><div class="def">${esc(c[2])}</div>${c[3]?`<div class="ex">${esc(c[3])}</div>`:""}<div class="hint">Click to flip back</div>`
+    : `<div class="label">Ch ${c[0]} · ${esc(CHAPTERS[c[0]])}${known.has(cardId(c))?" · got it":""}</div><div class="term">${esc(c[1])}</div><div class="hint">Click or press Space to see the definition</div>`;
+}
+function move(d){ if(!deck.length) return; idx=(idx+d+deck.length)%deck.length; flipped=false; drawCard(); }
+function mark(isKnown){
+  if(!deck.length) return;
+  const id=cardId(deck[idx]); isKnown?known.add(id):known.delete(id); store.set("bl-known",[...known]);
+  if($("#only-review").checked && isKnown){ deck.splice(idx,1); if(idx>=deck.length) idx=0; flipped=false; drawCard(); } else move(1);
+}
+document.addEventListener("keydown",e=>{
+  if(!$("#card") || ["INPUT","SELECT","TEXTAREA","VIDEO"].includes(e.target.tagName)) return;
+  if(e.key===" "){e.preventDefault(); flipped=!flipped; drawCard();}
+  else if(e.key==="ArrowRight") move(1);
+  else if(e.key==="ArrowLeft") move(-1);
+  else if(e.key==="1") mark(false);
+  else if(e.key==="2") mark(true);
+});
+
+// ---------- quiz
+let qs=[], qi=0, score=0, missed=[];
+function renderQuizSetup(){
+  const pool=QUIZ.filter(q=>chaptersOn().includes(q[0]));
+  const last=store.get("bl-last-"+state.exam,null);
+  const counts=[5,10,20,pool.length].filter((n,i,a)=>n>0 && n<=pool.length && a.indexOf(n)===i);
+  $("#view").innerHTML=`
+    <div class="setup">
+      <h2 style="font-size:1.4rem">Practice quiz</h2>
+      <p style="margin:0;color:var(--muted)">Scenario-style multiple choice. ${pool.length} questions available for the chapters you picked. Each answer comes with an explanation.</p>
+      <div class="row"><label for="qcount">Questions</label>
+        <select id="qcount">${counts.map(n=>`<option value="${n}" ${n===Math.min(10,pool.length)?"selected":""}>${n===pool.length?"All "+n:n}</option>`).join("")}</select>
+        <span class="spacer"></span><button class="btn primary" id="qstart" ${pool.length?"":"disabled"}>Start quiz</button></div>
+      ${last?`<p class="meta" style="margin:0">Last score on this exam: ${last}</p>`:""}
+    </div>`;
+  const s=$("#qstart"); if(s && pool.length) s.onclick=()=>startQuiz(pool, +$("#qcount").value);
+}
+function startQuiz(pool,n){
+  qs=[...pool].sort(()=>Math.random()-.5).slice(0,n).map(q=>{const o=q[2].map((_,i)=>i).sort(()=>Math.random()-.5); return {ch:q[0],q:q[1],opts:o.map(i=>q[2][i]),ans:o.indexOf(q[3]),why:q[4]}});
+  qi=0; score=0; missed=[]; drawQ();
+}
+function drawQ(){
+  const q=qs[qi];
+  $("#view").innerHTML=`<div class="q">
+    <div class="row"><span class="meta">Question ${qi+1} / ${qs.length}</span><span class="spacer"></span><span class="label">Ch ${q.ch}</span></div>
+    <h2>${esc(q.q)}</h2>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div id="after"></div></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  const q=qs[qi];
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true; if(j===q.ans) b.classList.add("right"); else if(j===i) b.classList.add("wrong");});
+  if(i===q.ans) score++; else missed.push(q);
+  $("#after").innerHTML=`<div class="explain"><b>${i===q.ans?"Correct.":"Not quite."}</b> ${esc(q.why)}</div>
+    <div class="row" style="margin-top:12px"><span class="spacer"></span><button class="btn primary" id="next">${qi+1<qs.length?"Next question →":"See results"}</button></div>`;
+  $("#next").onclick=()=>{qi++; qi<qs.length?drawQ():results()}; $("#next").focus();
+}
+function results(){
+  const pct=Math.round(score/qs.length*100);
+  store.set("bl-last-"+state.exam,`${score}/${qs.length} (${pct}%)`);
+  $("#view").innerHTML=`<div class="setup">
+      <div class="label">Your score</div>
+      <div class="score">${score}/${qs.length} <span style="font-size:1.2rem;color:var(--muted)">${pct}%</span></div>
+      <div class="row"><button class="btn primary" id="newq">New quiz</button>${missed.length?`<button class="btn" id="retry">Retry the ${missed.length} I missed</button>`:""}</div>
+    </div>
+    ${missed.length?`<h3 style="margin:20px 0 10px">Review what you missed</h3><ul class="missed">${missed.map(q=>`<li><div class="label">Ch ${q.ch} · ${esc(CHAPTERS[q.ch])}</div><div>${esc(q.q)}</div><div class="ans">${esc(q.opts[q.ans])}</div><div style="color:var(--muted)">${esc(q.why)}</div></li>`).join("")}</ul>`:""}`;
+  $("#newq").onclick=renderQuizSetup;
+  const r=$("#retry"); if(r) r.onclick=()=>{qs=missed.sort(()=>Math.random()-.5); qi=0; score=0; missed=[]; drawQ();};
+}
+route();
+</script>
+
+</html>
